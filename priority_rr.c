@@ -1,19 +1,19 @@
 /*
- * priority_rr.c
- *
- * Preemptive priority scheduler with round robin, for the OS simulator.
- *
- * - There is one FIFO ready queue per priority level.
- * - The highest priority process that is ready always runs first.
- * - Processes with the same priority take turns, QUANTUM ticks each.
- * - The scheduler never knows how long a process still needs to run.
- *
- * The kernel loop calls these functions:
- *   sched_ready()  a process is new, or has finished waiting
- *   sched_pick()   get the process that should run this tick
- *   sched_tick()   the running process used one tick
- *   sched_block()  the running process must wait (such as on a page fault)
- *   sched_exit()   the running process is finished
+  priority_rr.c
+ 
+  Preemptive priority scheduler with round robin, for the OS simulator.
+ 
+  - There is one FIFO ready queue per priority level.
+  - The highest priority process that is ready always runs first.
+  - Processes with the same priority take turns, QUANTUM ticks each.
+  - The scheduler never knows how long a process still needs to run.
+ 
+  The kernel loop calls these functions:
+    sched_ready()  a process is new, or has finished waiting
+    sched_pick()   get the process that should run this tick
+    sched_tick()   the running process used one tick
+    sched_block()  the running process must wait (such as on a page fault)
+    sched_exit()   the running process is finished
  */
 #include <stddef.h>
 
