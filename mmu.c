@@ -11,11 +11,10 @@ mmu.c
 */
 #include <stdio.h>
 
-#define PAGE_SIZE 256
+#include "mmu.h"
 #define NUM_PAGES 256
 #define NUM_FRAMES 16
 #define TLB_SIZE 8
-#define MAX_PROCS 4 /*Max process*/
 
 // Useful structs
 // One row of a page table
@@ -89,4 +88,9 @@ static int find_frame(void);
 void mmu_free(int pid);
 
 // Print the TLB hit rate and page fault rate.
-void mmu_print_stats(void);
+void mmu_print_stats(void){
+    if (stats.accesses == 0) {
+        printf("no memory accesses yet\n");
+        return;
+    }
+}

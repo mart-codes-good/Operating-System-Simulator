@@ -13,8 +13,10 @@ if a non existing command is written into the terminal then a string saying unkn
 
 
 */
+#include "mmu.h"
 #include <stdio.h>
 #include <string.h>
+
 
 #define MAX_LINE 100
 
@@ -45,7 +47,7 @@ int main(void){
 
         // help command 
         else if(strcmp(cmd, "help") == 0)
-            printf("commands: run, help, exit\n");
+            printf("commands: run, help, mem, exit\n");
 
         // run command 
         else if(strcmp(cmd, "run") == 0){
@@ -53,6 +55,10 @@ int main(void){
                 printf("could not find %s\n", arg);
             else
                 printf("running %s\n", arg);
+        }
+
+        else if(strcmp(cmd, "mem") == 0){
+            mmu_print_stats();
         }
 
         // input is a command that is not supported

@@ -10,8 +10,6 @@ int mmu_read(int pid, int address, unsigned char *value);
 // Copy a page into RAM, evicting one if full.
 void mmu_load(int pid, int page, const unsigned char *data);
 
-static int find_frame(void);
-
 // Free all of a process's frames, page table entries, and TLB slots.
 void mmu_free(int pid);
  

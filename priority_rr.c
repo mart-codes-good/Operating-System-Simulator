@@ -16,19 +16,9 @@
     sched_exit()   the running process is finished
  */
 #include <stddef.h>
-
+#include "priority_rr.h"
 #define QUANTUM 3
 #define NUM_PRIORITIES 10 /* 0 is the lowest, 9 is the highest */
-
-typedef enum { READY, RUNNING, BLOCKED, DONE } State;
-
-typedef struct Process {
-    int pid;
-    int priority;         /* 0 to NUM_PRIORITIES - 1 */
-    State state;
-    int ticks_left;       /* ticks left in this turn */
-    struct Process *next; /* next process in the same ready queue */
-} Process;
 
 typedef struct {
     Process *head;
